@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The BAFSD Art Club celebrates creativity, visual culture and student expression. Explore artwork, events and club activities.">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>BAFSD Art Club — Make Room for Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --paper-deep: #e9e4d8;
+      --ink: #20211f;
+      --muted: #6d706a;
+      --line: rgba(32, 33, 31, .18);
+      --blue: #294eaa;
+      --blue-dark: #1d397f;
+      --orange: #d66b42;
+      --white: #fffdf8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(var(--page-width), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow {
+      font: 500 11px/1.4 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .section { padding: 112px 0; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 32px; margin-bottom: 48px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: var(--serif); font-weight: 500; }
+    h2 { font-size: clamp(42px, 6vw, 76px); line-height: .98; letter-spacing: -.045em; margin-bottom: 0; }
+    .section-note { max-width: 310px; color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+    .topline { height: 5px; background: var(--blue); }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(244, 241, 233, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 210px; }
+    .brand-logo {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      background: var(--blue); color: white; font: 600 17px var(--serif);
+      transform: rotate(-5deg);
+    }
+    .brand-name { font-size: 12px; font-weight: 700; letter-spacing: .08em; line-height: 1.35; }
+    .brand-name span { display: block; color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { font-size: 12px; color: #4d504b; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 13px 18px; background: var(--blue); color: white;
+      border: 1px solid var(--blue); font-size: 12px; font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover, .button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: transparent;
+      width: 42px; height: 42px; cursor: pointer; color: var(--ink);
+    }
+
+    /* Hero */
+    .hero { padding: 74px 0 86px; overflow: hidden; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; color: var(--blue); margin-bottom: 26px; }
+    .hero-kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 7%; }
+    .hero h1 {
+      max-width: 720px; font-size: clamp(66px, 9.2vw, 132px);
+      line-height: .88; letter-spacing: -.065em; margin: 0 0 30px;
+    }
+    .hero h1 em { color: var(--blue); font-weight: 500; }
+    .hero-copy { max-width: 460px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 32px; }
+    .text-link { font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
+    .hero-art { position: relative; min-height: 510px; }
+    .hero-image {
+      position: absolute; inset: 0 8% 6% 8%;
+      background: #c7b9a6; overflow: hidden;
+    }
+    .hero-image img { height: 100%; filter: saturate(.78); }
+    .hero-stamp {
+      position: absolute; right: 0; bottom: 0; width: 148px; height: 148px;
+      display: grid; place-items: center; text-align: center;
+      background: var(--orange); color: #211f1b; border-radius: 50%;
+      font: 500 13px/1.45 var(--mono); transform: rotate(9deg);
+    }
+    .hero-index {
+      position: absolute; left: 0; top: 20%; writing-mode: vertical-rl;
+      font: 10px var(--mono); letter-spacing: .12em; color: var(--muted);
+    }
+    .hero-caption { position: absolute; left: 8%; bottom: -2px; font: 10px var(--mono); color: var(--muted); }
+
+    /* Intro strip */
+    .ticker { background: var(--blue); color: white; overflow: hidden; }
+    .ticker-track {
+      display: flex; justify-content: space-around; align-items: center; gap: 38px;
+      min-width: max-content; padding: 18px 0;
+      font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+    }
+    .ticker-track span::after { content: "✳"; margin-left: 38px; color: #e6a27f; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12%; }
+    .about-label { color: var(--blue); }
+    .about-copy h3 { max-width: 720px; font: 500 clamp(30px, 4.3vw, 54px)/1.15 var(--serif); letter-spacing: -.025em; margin-bottom: 28px; }
+    .about-copy p { max-width: 620px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .about-foot { display: flex; gap: 48px; margin-top: 42px; }
+    .stat strong { display: block; font: 500 36px var(--serif); color: var(--blue); }
+    .stat span { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Gallery */
+    .gallery-section { background: var(--paper-deep); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter {
+      padding: 9px 13px; border: 1px solid var(--line); background: transparent;
+      color: var(--muted); font-size: 11px; cursor: pointer;
+    }
+    .filter[aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .artwork { position: relative; min-width: 0; margin: 0; grid-column: span 6; }
+    .artwork:last-child { grid-column: span 12; }
+
+    /* Photo layout */
+    .event-gallery {
+      --rows: 2;
+      display: grid; gap: 12px; height: 420px;
+      grid-template-columns: 1.6fr 1fr;
+      grid-template-rows: repeat(var(--rows), 1fr);
+    }
+    .event-gallery.one  { --rows: 1; grid-template-columns: 1fr; }
+    .event-gallery.two  { --rows: 1; }
+    .event-gallery.four { --rows: 3; }
+    .event-gallery img { width: 100%; height: 100%; min-height: 0; background: #d6cfc1; }
+    .event-gallery img:first-child { grid-row: 1 / span var(--rows); }
+
+    .artwork figcaption {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 13px 0 2px; font-size: 11px;
+    }
+    .artwork figcaption span:last-child { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .artwork[hidden] { display: none; }
+
+    /* Team */
+    .team-section { background: #222725; color: var(--white); }
+    .team-section .section-note { color: #b4b9b2; }
+    .team-section .eyebrow { color: #b4c5f0; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .team-card { border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; }
+    .team-photo { aspect-ratio: 4 / 5; background: #4b514b; margin-bottom: 16px; overflow: hidden; }
+    .team-photo img { height: 100%; }
+    .team-card h3 { font: 500 22px var(--serif); margin: 0 0 5px; }
+    .team-card p { color: #b4b9b2; font: 10px var(--mono); text-transform: uppercase; margin: 0; }
+
+    /* Join */
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; align-items: start; }
+    .join-copy h2 { margin: 18px 0 24px; }
+    .join-copy p { max-width: 430px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .join-form { display: grid; gap: 18px; }
+    .field label { display: block; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 9px; }
+    .field input, .field textarea {
+      width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid var(--line);
+      background: transparent; border-radius: 0; outline: none; color: var(--ink); font-size: 14px;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--blue); }
+    .field textarea { min-height: 86px; resize: vertical; }
+    .form-message { color: var(--blue); font-size: 12px; line-height: 1.6; min-height: 20px; }
+
+    /* Footer */
+    footer { background: var(--blue); color: white; padding: 34px 0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-brand { font: 500 24px var(--serif); }
+    .footer-small { color: rgba(255,255,255,.72); font: 10px var(--mono); }
+    .footer-links { display: flex; gap: 22px; font-size: 11px; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Website credit */
+    .credit-row {
+      display: flex; justify-content: flex-end;
+      margin-top: 26px; padding-top: 22px;
+      border-top: 1px solid rgba(209, 30, 30, 0.25);
+    }
+    .credit {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+      padding: 13px 22px; background: var(--paper-deep); color: #000000;
+      font: 700 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 999px; box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35);
+      animation: creditPulse 2.4s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .credit strong { font: 700 20px/1 var(--serif); letter-spacing: 0; text-transform: none; }
+    .credit:hover { transform: translateY(-3px) rotate(-2deg); }
+    @keyframes creditPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.4); }
+      50%      { box-shadow: 0 0 0 11px rgba(214,107,66,0); }
+    }
+
+    @media (max-width: 850px) {
+      .wrap { width: min(100% - 40px, var(--page-width)); }
+      .nav-links {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        padding: 22px 20px 26px; background: var(--paper);
+        border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-art { min-height: 440px; }
+      .hero-image { inset-inline: 7%; }
+      .about-grid, .join-grid { grid-template-columns: 1fr; gap: 35px; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+      .section { padding: 82px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 34px; }
+      .artwork, .artwork:last-child { grid-column: span 12; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 55px 0 65px; }
+      .hero h1 { font-size: clamp(62px, 17vw, 90px); }
+      .hero-art { min-height: 350px; }
+      .hero-stamp { width: 112px; height: 112px; font-size: 10px; }
+      .about-foot { gap: 25px; }
+
+      .gallery-grid { display: block; }
+      .artwork { margin-bottom: 24px; }
+      .event-gallery { height: 260px; gap: 8px; }
+
+      .event { grid-template-columns: 68px 1fr; gap: 14px; }
+      .event-tag { grid-column: 2; justify-self: start; }
+      .team-grid { gap: 24px 12px; }
+      .team-card h3 { font-size: 18px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-links { flex-wrap: wrap; }
+      .credit-row { justify-content: stretch; }
+      .credit { width: 100%; justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="BAFSD Art Club home">
+        <img class="brand-logo" src="logo.png" alt="BAFSD Art Club logo">
+        <span class="brand-name">BAFSD ART CLUB<span>ART · IDEAS · COMMUNITY</span></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#team">Our team</a>
+        <a href="#join">Join us</a>
+      </div>
+
+      <a class="nav-cta" href="#gallery">Explore the work <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow hero-kicker">A space for creative expression</div>
+          <h1>Make room<br>for <em>art.</em></h1>
+          <p class="hero-copy">A community of curious minds and creative hands. We bring students together to make, share and experience art in all its forms.</p>
+          <div class="hero-actions">
+            <a class="button" href="#about">Discover the club <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#gallery">View selected work</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Featured artwork">
+          <span class="hero-index">BAFSD / CREATIVE COMMUNITY / EST. —July 28,2022</span>
+          <div class="hero-image">
+            <img src="p3.jpg" alt="Colourful abstract painting on a gallery wall">
+          </div>
+          <span class="hero-caption">A little imagination goes a long way.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Club values">
+      <div class="ticker-track">
+        <span>Make something meaningful</span><span>Learn from each other</span><span>Celebrate every perspective</span><span>Make something meaningful</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow about-label">01 / Who we are</div>
+        </div>
+        <div class="about-copy">
+          <h3>Art is more than what we make. It's how we see the world.</h3>
+          <p>Where curiosity meets creation. BAFSD Art Club is a vibrant collective for students to explore new ideas, refine their craft and connect with fellow makers. Whether you are drawn to traditional painting, fine stitching, modern design or artistic photography this is your canvas to experiment and grow. Together we learn, collaborate, and bring student artistry into the spotlight.</p>
+          <div class="about-foot">
+            <div class="stat"><strong>01</strong><span>One creative community</span></div>
+            <div class="stat"><strong>∞</strong><span>Ways to make</span></div>
+            <div class="stat"><strong>All</strong><span>Ideas welcome</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="section-heading">
+            <div class="eyebrow">02 / Selected work</div>
+            <h2>Made by<br>many hands.</h2>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter artwork" style="margin-bottom:28px">
+          <button class="filter" data-filter="all" aria-pressed="true">All work</button>
+          <button class="filter" data-filter="painting" aria-pressed="false">Painting</button>
+          <button class="filter" data-filter="drawing" aria-pressed="false">Drawing</button>
+          <button class="filter" data-filter="event" aria-pressed="false">Event</button>
+          <button class="filter" data-filter="craft" aria-pressed="false">Craft</button>
+          <button class="filter" data-filter="sketching" aria-pressed="false">Sketching</button>
+          <button class="filter" data-filter="Graphic Design" aria-pressed="false">Graphic Design</button>
+          <button class="filter" data-filter="artistic photography" aria-pressed="false">Artistic Photography</button>
+        </div>
+
+        <div class="gallery-grid">
+
+          <figure class="artwork" data-category="painting">
+            <div class="event-gallery two">
+              <img src="painting.jpg" loading="lazy">
+              <img src="pp.jpg" loading="lazy">
+            </div>
+            <figcaption><span>Alpona</span><span>Painting</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="painting">
+            <div class="event-gallery three">
+              <img src="p1.jpg" loading="lazy">
+              <img src="p2.jpg" loading="lazy">
+              <img src="p3.jpg" loading="lazy">
+            </div>
+            <figcaption><span>Wall Painting</span><span>Painting</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="Graphic Design">
+            <div class="event-gallery one">
+              <img src="d10.jpg" loading="lazy">
+            </div>
+            <figcaption><span>By Afrah Ahmed (Diamond)</span><span>Graphic Design</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="event">
+            <div class="event-gallery four">
+              <img src="e1.jpg" loading="lazy">
+              <img src="e2.jpg" loading="lazy">
+              <img src="e3.jpg" loading="lazy">
+              <img src="elast.jpg" loading="lazy">
+            </div>
+            <figcaption><span>Art Competition</span><span>Event</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="drawing">
+            <div >
+              <img src="d1.jpg" loading="lazy">
+              <img src="d2.jpg" loading="lazy">
+              <img src="d3.jpg" loading="lazy">
+              <img src="d4.jpg" loading="lazy">
+            </div>
+            <figcaption><span>By Tanjina Rifa (EC-5||President)</span><span>Drawing</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="drawing">
+            <div >
+              <img src="d9.jpg" loading="lazy">
+              <img src="d7m.jpg" loading="lazy">
+              <img src="d6.jpg" loading="lazy">
+              <img src="d8.jpg" loading="lazy">
+            </div>
+            <figcaption><span>By School Wing</span><span>Drawing</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="event">
+            <div class="event-gallery three">
+              <img src="brac1.jpg" alt="Main photograph of the event" loading="lazy">
+              <img src="brac2.jpg" alt="Students working on art" loading="lazy">
+              <img src="brac3.jpg" alt="Artwork displayed at the event" loading="lazy">
+            </div>
+            <figcaption><span>Youth For Green Genesis Environment (BRAC)</span><span>Event</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="craft">
+            <div class="event-gallery three">
+              <img src="boi.jpg" alt="Main photograph of the craft work" loading="lazy">
+              <img src="boi3.jpg" alt="Craft work in progress" loading="lazy">
+              <img src="boi2.jpg" alt="Finished craft piece" loading="lazy">
+            </div>
+            <figcaption><span>Made by hand</span><span>Craft</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="sketching">
+            <div >
+              <img src="s1.jpg" alt="Main photograph of the craft work" loading="lazy">
+              <img src="s2.jpg" alt="Craft work in progress" loading="lazy">
+              <img src="s3.jpg" alt="Finished craft piece" loading="lazy">
+              <img src="s4.jpg" alt="Finished craft piece" loading="lazy">
+            </div>
+            <figcaption><span>By Afrah Ahmed (Diamond)</span><span>Sketching</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="sketching">
+            <div >
+              <img src="s5m.jpg" alt="Main photograph of the craft work" loading="lazy">
+              <img src="s6.jpg" alt="Craft work in progress" loading="lazy">
+              <img src="s7.jpg" alt="Finished craft piece" loading="lazy">
+              <img src="s8.jpg" alt="Finished craft piece" loading="lazy">
+            </div>
+            <figcaption><span>ByAarham Munir Aaryan (EC-5||General Secretary)</span><span>Sketching</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="artistic photography">
+            <div class="event-gallery three">
+              <img src="ph1.jpg" loading="lazy">
+              <img src="ph2.jpg" loading="lazy">
+              <img src="ph3.jpg" loading="lazy">
+            </div>
+            <figcaption><span>By Rayat (Quanta_264137)</span><span>Artistic Photography</span></figcaption>
+          </figure>
+
+          <figure class="artwork" data-category="artistic photography">
+            <div class="event-gallery three">
+              <img src="ph4m.jpg" loading="lazy">
+              <img src="ph5.jpg" loading="lazy">
+              <img src="ph6.jpg" loading="lazy">
+            </div>
+            <figcaption><span>By Samiha Bint Hossain (EC-5||Joint Secretary)</span><span>Artistic Photography</span></figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">03 / The people behind it</div>
+            <h2>Made possible<br>by a team.</h2>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-photo"><img src="rifa.jpeg" alt="Tanjina Rifa, President" loading="lazy"></div>
+            <h3>Tanjina Rifa</h3><p>President</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="aarham.jpg" alt="Aarham Munir Aaryan, General Secretary" loading="lazy"></div>
+            <h3>Aarham Munir Aaryan</h3><p>General Secretary</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="samiha.jpg" alt="Samiha Bint Hossain, Organizing Secretary" loading="lazy"></div>
+            <h3>Samiha Bint Hossain</h3><p>Organizing Secretary</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="ayan.jpeg" alt="Ayan Hasan Khan, Coordinator" loading="lazy"></div>
+            <h3>Ayan Hasan Khan</h3><p>Coordinator</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="nafisa.jpg" alt="Na Fi Sa, Joint Secretary" loading="lazy"></div>
+            <h3>Na Fi Sa</h3><p>Joint Secretary</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="mohona.jpeg" alt="Ayema Mohona, Administrative Officer" loading="lazy"></div>
+            <h3>Ayema Mohona</h3><p>Administrative Officer</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="ramisa.jpg" alt="Ramisa Haque Nuha, Officer of Documentation" loading="lazy"></div>
+            <h3>Ramisa Haque Nuha</h3><p>Officer of Documentation</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="nasir.jpg" alt="Mohammad Nasirul Alam, Secretary of Logistics" loading="lazy"></div>
+            <h3>Mohammad Nasirul Alam</h3><p>Secretary of Logistics</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="azwad.jpg" alt="Sheikh Ajwaad Mahdi, Head of Fine Arts" loading="lazy"></div>
+            <h3>Sheikh Ajwaad Mahdi</h3><p>Head of Fine Arts</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="me.webp" alt="Sheikh Nusrat Jahan Nabilah, Treasurer" loading="lazy"></div>
+            <h3>Sheikh Nusrat Jahan Nabilah</h3><p>Treasurer</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="zarif.jpg" alt="Ali Al Zarif, Head of Publications" loading="lazy"></div>
+            <h3>Ali Al Zarif</h3><p>Head of Publications</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="novid.jpg" alt="Rabib Azam Novid, Head of Photography" loading="lazy"></div>
+            <h3>Rabib Azam Novid</h3><p>Head of Photography</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="chayon.jpg" alt="Chayon Roy, Creative Secretary" loading="lazy"></div>
+            <h3>Chayon Roy</h3><p>Creative Secretary</p>
+          </article>
+          <article class="team-card">
+            <div class="team-photo"><img src="me.webp" alt="ih, Head of Crafts and Stitching" loading="lazy"></div>
+            <h3>[Name]</h3><p>Head of Crafts and Stitching</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="wrap join-grid">
+        <div class="join-copy">
+          <div class="eyebrow">04 / Be part of it</div>
+          <h2>Have an idea?<br><em>Bring it.</em></h2>
+          <p>Whether you draw every day or are simply curious about trying something new, there's a place for you in the creative community.</p>
+          <p class="eyebrow" style="color:var(--blue); margin-top:28px">BAFSD ART CLUB · DHAKA</p>
+        </div>
+
+        <form class="join-form" id="joinForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">((((((((((((((((((((((((((((((((((((((()))))))))))))))))))))))))))))))))))))))
+          <div class="field"><label for="memberName">Your name</label><input id="memberName" name="name" autocomplete="name" required placeholder="Full name"></div>
+          <div class="field"><label for="memberClass">Class / year</label><input id="memberClass" name="class" required placeholder="Your class or year"></div>
+          <div class="field"><label for="memberEmail">Email address</label><input id="memberEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="memberInterest">What are you interested in?</label><textarea id="memberInterest" name="interest" placeholder="Drawing, painting, photography, design..."></textarea></div>
+          <button class="button" type="submit">Submit your form <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>
+        <div class="footer-brand">BAFSD Art Club.</div>
+        <div class="footer-small">MAKE · SHARE · DISCOVER</div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Back to top ↑</a>
+        <a href="#join">Contact</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-small">© <span id="year"></span> BAFSD ART CLUB</div>
+    </div>
+
+    <div class="wrap credit-row">
+      <div class="credit"><span aria-hidden="true">✳</span>Created by <strong>Md Nasirul Alam (EC-5||Secretary of Logistics)</strong></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.querySelector("#menuToggle");
+    const navLinks = document.querySelector("#navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Gallery filters
+    const filterButtons = document.querySelectorAll(".filter");
+    const artworks = document.querySelectorAll(".artwork");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        artworks.forEach((artwork) => {
+          artwork.hidden = selected !== "all" && artwork.dataset.category !== selected;
+        });
+      });
+    });
+
+    // Membership form
+    const joinForm = document.querySelector("#joinForm");
+    const formMessage = document.querySelector("#formMessage");
+
+    joinForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      formMessage.textContent = "Sending...";
+      try {
+        const response = await fetch(joinForm.action, {
+          method: "POST",
+          body: new FormData(joinForm),
+          headers: { "Accept": "application/json" }
+        });
+        if (response.ok) {
+          formMessage.textContent = "Thanks for your interest in the BAFSD Art Club!";
+          joinForm.reset();
+        } else {
+          formMessage.textContent = "Something went wrong. Please try again.";
+        }
+      } catch (error) {
+        formMessage.textContent = "Something went wrong. Please try again.";
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
